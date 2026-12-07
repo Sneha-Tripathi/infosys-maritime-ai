@@ -91,8 +91,13 @@ The platform aims to simplify freight pricing, improve shipping route decisions,
 The project was developed collaboratively, with each team member contributing to different modules, integrations, and functionalities.
 
 S.No	Collaborator Name	Role / Responsibility
-1	Gollapelli Harika	Docker implementation, system integration, and bringing Milestone 4 to its final stage.
-2	Chetana Kulkarni	Docker implementation and identifying 200+ questions that the Copilot could not initially answer, followed by incorporating them into its knowledge base.
-3	Yesaswi Sushma Peela	User Interface (UI) design and development.
-4	Sneha Tripathi	Model fine-tuning and performance improvement.
-5	Alisetti Ranga Triveni	Project presentation (PPT) preparation
+
+1- Gollapelli Harika	Docker implementation, system integration, and bringing Milestone 4 to its final stage.
+
+2- Chetana Kulkarni	Docker implementation and identifying 200+ questions that the Copilot could not initially answer, followed by incorporating them into its knowledge base.
+
+3- Yesaswi Sushma Peela	User Interface (UI) design and development.
+
+4- Sneha Tripathi	Model fine-tuning and performance improvement.
+
+5- Alisetti Ranga Triveni	Project presentation (PPT) preparation
