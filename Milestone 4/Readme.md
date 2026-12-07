@@ -56,24 +56,31 @@ Add your screenshots inside a folder named screenshots in your GitHub repository
 
 1. Login page
 Dashboard
+<img width="1600" height="771" alt="Screenshot 1" src="https://github.com/user-attachments/assets/e4ae85c7-a8a6-4018-a0db-e15481a766b8" />
 
 2. Teach copilot
 Freight Pricing
+<img width="1600" height="801" alt="Screenshot 2" src="https://github.com/user-attachments/assets/30cd5238-3874-41ca-8369-0b5200b3a0dd" />
 
 3. AI copilot
 Route Optimization
+<img width="1600" height="812" alt="Screenshot 3" src="https://github.com/user-attachments/assets/0956e72f-1dda-4614-963c-a9f5826ccc5b" />
 
 4. Tuned answer
 AI Copilot
+<img width="1600" height="799" alt="Screenshot 4" src="https://github.com/user-attachments/assets/a55d18dc-aaeb-4ec7-809f-e57e47b60c11" />
 
 5. AI status
 Weather Monitoring
+<img width="1600" height="900" alt="screenshot 5" src="https://github.com/user-attachments/assets/2f78d3c0-de29-4c29-9f3c-fabd1a010568" />
 
 6. Hardware mode
 Vessel Tracking
+<img width="1600" height="424" alt="Screenshot 6" src="https://github.com/user-attachments/assets/b49c49d5-1cf2-498a-a505-54bf01baccba" />
 
 7. Docker
 Reports and Analytics
+<img width="1600" height="845" alt="Screenshot 7" src="https://github.com/user-attachments/assets/94be25f1-be0e-44be-9d24-dcc00cd4fbd1" />
 
 🚀 Project Outcome
 FreightQuote AI demonstrates the integration of Agentic AI, Machine Learning, and modern backend technologies to address challenges in maritime logistics.
