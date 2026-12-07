@@ -1,0 +1,15 @@
+# GPU override. Use together with the main file (needs an NVIDIA driver + NVIDIA Container Toolkit on the host):
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+# entrypoint.sh then sees the GPU and picks FULL (12 GB+) or LITE (4-8 GB) by itself.
+services:
+  freightquote:
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
