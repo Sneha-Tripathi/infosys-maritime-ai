@@ -1,0 +1,65 @@
+# FreightQuote AI - start everything with:   docker compose up --build
+#   NVIDIA GPU:  docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+# One container runs the web app, the background worker (simulator + agents), the SQLite database and the RAG store (chunks + embeddings live in the same SQLite file),
+# and the AI models. State is kept in two volumes, so restarts do not re-download models or lose users/chats/tickets.
+name: freightquote-ai
+
+services:
+  freightquote:
+    build:
+      context: .
+      args:
+        TORCH_INDEX_URL: ${TORCH_INDEX_URL:-https://download.pytorch.org/whl/cu121}
+    image: freightquote-ai:latest
+    container_name: freightquote-ai
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    shm_size: "2gb"
+    stop_grace_period: 30s
+    environment:
+      # --- AI hardware mode: AUTO | FULL | LITE | OFF
+      AI_MODE: ${AI_MODE:-AUTO}
+      AI_FULL_MIN_VRAM_GB: ${AI_FULL_MIN_VRAM_GB:-11}
+      AI_LITE_MIN_VRAM_GB: ${AI_LITE_MIN_VRAM_GB:-3.5}
+      AI_CPU_MIN_RAM_GB: ${AI_CPU_MIN_RAM_GB:-15}
+      AI_CPU_MIN_CORES: ${AI_CPU_MIN_CORES:-4}
+      LLM_MODEL: ${LLM_MODEL:-}
+      NLLB_MODEL: ${NLLB_MODEL:-facebook/nllb-200-distilled-600M}
+      GGUF_REPO: ${GGUF_REPO:-Qwen/Qwen2.5-3B-Instruct-GGUF}
+      GGUF_FILE: ${GGUF_FILE:-qwen2.5-3b-instruct-q4_k_m.gguf}
+      NLLB_ON_CPU: ${NLLB_ON_CPU:-0}
+      EMBED_IN_OFF: ${EMBED_IN_OFF:-0}
+      LLM_THREADS: ${LLM_THREADS:-0}
+      HF_TOKEN: ${HF_TOKEN:-}
+      # --- app / security
+      DEMO_MODE: ${DEMO_MODE:-1}
+      ADMIN_EMAIL_ID: ${ADMIN_EMAIL_ID:-admin@infosys.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-}
+      INGEST_KEY: ${INGEST_KEY:-}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      RATE_LIMIT_OFF: ${RATE_LIMIT_OFF:-0}
+      # --- background worker
+      LIVE_TICK_SEC: ${LIVE_TICK_SEC:-5}
+      LIVE_CYCLE_SEC: ${LIVE_CYCLE_SEC:-60}
+      DIGEST_EVERY_H: ${DIGEST_EVERY_H:-24}
+      # --- optional integrations (leave empty to keep them off)
+      EMAIL_ID: gollapelliharika04@gmail.com
+      EMAIL_PASSWORD: xxxx xxxx xxxx xxxx
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      TEAMS_WEBHOOK_URL: ${TEAMS_WEBHOOK_URL:-}
+      TWILIO_SID: ${TWILIO_SID:-}
+      TWILIO_TOKEN: ${TWILIO_TOKEN:-}
+      TWILIO_FROM: ${TWILIO_FROM:-}
+      ALERT_SMS_TO: ${ALERT_SMS_TO:-}
+    volumes:
+      - fq_data:/data          # SQLite database (users, tickets, chats, RAG chunks + embeddings), JWT secret, logs
+      - hf_cache:/hf-cache     # downloaded model weights
+      - ./kb:/kb:ro            # optional: drop synthetic_kb/all_chunks.jsonl here to load your own RAG chunks
+
+volumes:
+  fq_data:
+  hf_cache:
