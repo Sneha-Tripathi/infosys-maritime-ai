@@ -292,7 +292,7 @@ Add screenshots of the major application modules below.
 - **Project Name:** FreightQuote AI
 - **Domain:** Artificial Intelligence, Machine Learning, and Maritime Logistics
 - **Project Type:** Agentic AI-Based Application
-- **GitHub Repository:** [Infosys Maritime AI](https://github.com/codewithharika/infosys-maritime-ai)
+- **GitHub Repository:** [Infosys Maritime AI](https://github.com/Sneha-Tripathi/infosys-maritime-ai)
 
 ---
 
